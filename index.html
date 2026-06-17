@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#000000">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cause:wght@100..900&family=Caveat:wght@400..700&display=swap" rel="stylesheet">
+<title>HBD!!</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    overflow:hidden;
+    transition: opacity 1s ease;
+    width:100vw;
+    height:100vh;
+    font-family:Arial, sans-serif;
+}
+
+#menu{
+    width:100vw;
+    height:100dvh;
+
+
+    background-image:url("background.png");
+    background-size: 100% 100%;
+    position:relative;
+}
+
+#startBtn{
+    position:absolute;
+
+    left:20%;
+    bottom:18%;
+
+    transform:translateX(-50%);
+
+    width:180px;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+.fade-out{
+    animation:fadeOut 1s forwards;
+}
+
+@keyframes fadeOut{
+    from{
+        opacity:1;
+    }
+    to{
+        opacity:0;
+    }
+}
+  #rotate{
+    position:fixed;
+    inset:0;
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+
+    background:black;
+    color:white;
+
+    z-index:9999;
+  }
+  #startBtn:hover{
+    transform:
+    translateX(-50%)
+    scale(1.05);
+}
+
+#startBtn:active{
+    transform:
+    translateX(-50%)
+    scale(0.95);
+}
+  #chapter1{
+    width:100vw;
+    height:100dvh;
+
+    background:black;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+#textBox{
+    color:white;
+
+    font-family:'Cormorant Garamond', serif;
+
+    font-size:25px;
+    text-align:center;
+
+    padding:20px;
+
+    max-width:900px;
+    line-height:1.5;
+    transition: opacity 0.4s ease;
+  }
+  
+.fadeText{
+    animation:fadeText 0.8s ease;
+}
+
+@keyframes fadeText{
+    from{
+        opacity:0;
+    }
+
+    to{
+        opacity:1;
+    }
+}
+</style>
+</head>
+
+<body>
+<div id="rotate">
+    <h1>📱↩️</h1>
+    <p>Putar HP ke Landscape</p>
+  <p> (nyalakan orientasi otomatis)</p>
+</div>
+
+<script>
+function checkOrientation() {
+
+    const rotate = document.getElementById("rotate");
+
+    if (window.innerWidth > window.innerHeight) {
+        rotate.style.display = "none";
+    } else {
+        rotate.style.display = "flex";
+    }
+}
+
+window.addEventListener("resize", checkOrientation);
+window.addEventListener("orientationchange", checkOrientation);
+
+checkOrientation();
+</script>
+  
+<div id="menu">
+    <img src="start.png" id="startBtn">
+</div>
+
+<script>
+
+const texts = [
+    "kamu membuka mata....",
+    "kucing-kucing itu",
+    "kue yang mereka lempar, diam diam mereka bersihkan.",
+    "gadis biru berada di hadapanmu saat kamu membuka mata."
+];
+
+let currentText = 0;
+
+const button = document.getElementById("startBtn");
+const menu = document.getElementById("menu");
+
+button.addEventListener("click", () => {
+
+    menu.classList.add("fade-out");
+
+    setTimeout(() => {
+
+        document.body.innerHTML = `
+            <div id="chapter1">
+                <div id="textBox">
+                    ${texts[0]}
+                </div>
+            </div>
+        `;
+
+        const textBox = document.getElementById("textBox");
+        const chapter1 = document.getElementById("chapter1");
+
+        chapter1.addEventListener("click", () => {
+
+            currentText++;
+
+            if(currentText < texts.length){
+
+                textBox.style.opacity = "0";
+
+                setTimeout(() => {
+
+                    textBox.textContent = texts[currentText];
+                    textBox.style.opacity = "1";
+
+                }, 400);
+
+            }
+          else{
+
+    document.body.style.opacity = "0";
+
+    setTimeout(() => {
+
+        window.location.href = "halaman2.html";
+
+    }, 1000);
+
+}
+
+        });
+
+    }, 1000);
+
+});
+
+</script>
+</body>
+</html>

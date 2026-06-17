@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cause:wght@100..900&family=Caveat:wght@400..700&family=Jersey+20&display=swap" rel="stylesheet">
+  <title>HBD!</title>
+  <style>
+
+body {
+         margin: 0;
+    padding: 30px;
+
+    background-image: url('bg2.jpg');
+    background-repeat: repeat;
+    background-size: 400px;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    min-height: 100vh;
+}
+          .letter-page{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+
+    padding-top:100px;
+}
+
+.letter-img{
+    width:350px;
+    cursor:pointer;
+    animation: floating 4s ease-in-out infinite;
+}
+@keyframes floating{
+
+    0%{
+        transform: translateY(0px) rotate(-1deg);
+    }
+
+    50%{
+        transform: translateY(-12px) rotate(1deg);
+    }
+
+    100%{
+        transform: translateY(0px) rotate(-1deg);
+    }
+
+}
+.letter-box{
+    display:none;
+
+    margin-top:25px;
+    width:700px;
+    max-width:85vw;
+
+    padding:30px;
+
+    background:#FFF0E4;
+
+    border-radius:20px;
+
+    font-family:'Casual', cursive;
+    line-height:1.8;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+
+    white-space:pre-line;
+
+    opacity:0;
+    transition:.8s;
+  }
+    #rotate{
+    position:fixed;
+    inset:0;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+
+    background:black;
+    color:white;
+
+    z-index:99999;
+
+    font-family:Arial, sans-serif;
+    text-align:center;
+    }
+    h4 {
+  font-family: 'Jersey 20', sans-serif;
+        font-size: 2rem;
+        color : black;
+        margin-bottom: 20px;
+        letter-spacing: 2px;
+        text-align: center;
+    }
+    
+  </style>
+</head>
+  <body>
+    <audio id="suratMusic" loop>
+    <source src="lagu.mp3" type="audio/mpeg">
+    </audio>
+    
+    <div id="rotate">
+    <h1>📱↩️</h1>
+    <p>Putar HP ke Landscape</p>
+    <p>nakal amat</p>
+    </div>
+    
+    <div class="letter-page">
+      <h4>scroll kebawah & buka surat!</h4>
+    <img src="surat.png" class="letter-img" id="openLetter">
+    
+    
+    <div class="letter-box" id="letterText">
+      HBDDDDDDD TYOOOOOO WKWKWKWK wish you all the best! maaff yaaaaaa aku baru bisa ngasih kamu surprise sekarang... sesuai rencana sih, HEHE.
+
+      selamat bertambah umur yaaa, sehat selalu dan semoga panjang umur. doa terbaik buat kamu deh pokoknya. 
+
+      terimakasih ya udah lahir di dunia ini, kelahiranmu di sini memiliki banyak arti. terimakasih ya udah bertahan sampai sekarang, aku bangga sama kamu. hari ini, 17 juni 2026, hari kamu berulang tahun, dan hari dimana kamu harus mengevaluasi apa saja yang sudah kamu lakukan selama 16 tahun ini. apa saja kesalahan yang kamu lakukan, kemenangan yang telah kamu capai, dan apa yanv ingin kamu ubah dari diri kamu sendiri. jadi diri yang lebih baik lagi ya, tyo?
+
+      aku masih ingat rencana hidup yang kamu impikan, kamu udah mikir itu semua matang matang, itu keren banget. aku bangga kamu punya ambisi sebesar itu. di mataku, kamu keren banget! 
+
+      aku bersyukur bisa mengenal, dan ikut merayakan ulang tahun mu yang ke-16 ini! aku bersyukur bisa kenal sama kamu, aku yakin semua orang yang kamu kenali pun begitu. terimakasih sudah lahir di dunia ini, "kelahiran mu di dunia sangatlah anggun".
+
+      jangan pikirin kata" orang yang negatif ya? just be ur self. kamu orang yang asikkkkkk banget! kalau ngobrol sama kamu, pasti suasana nya seru banget, yaa meski kamu ngesslin sih, hmp! tapi aku tete0 sayang kamu, wlee! :P
+    </div>
+   </div>
+    
+
+<script>
+document.getElementById("openLetter").onclick = function(){
+
+    const text = document.getElementById("letterText");
+
+    text.style.display = "block";
+
+    setTimeout(()=>{
+        text.style.opacity = "1";
+    },100);
+
+    document.getElementById("suratMusic").play();
+
+}
+  </script>
+
+    <script>
+function checkOrientation() {
+
+    const rotate = document.getElementById("rotate");
+
+    if(window.innerWidth > window.innerHeight){
+        rotate.style.display = "none";
+    }
+    else{
+        rotate.style.display = "flex";
+    }
+
+}
+
+window.addEventListener("resize", checkOrientation);
+window.addEventListener("orientationchange", checkOrientation);
+window.addEventListener("load", checkOrientation);
+    </script>
+  
+    
+       </body>
+</html>

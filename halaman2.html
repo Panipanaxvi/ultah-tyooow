@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cause:wght@100..900&family=Caveat:wght@400..700&family=Jersey+20&display=swap" rel="stylesheet">
+
+  
+<title>HBD!</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+#rotate{
+    position:fixed;
+    inset:0;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+
+    background:black;
+    color:white;
+
+    z-index:9999;
+
+    font-family:Arial, sans-serif;
+    text-align:center;
+}
+
+body{
+    margin:0;
+    padding:0;
+    width:100vw;
+    height:100dvh;
+
+    overflow:hidden;
+    width:100%;
+    height:100%;
+
+
+    background-image:url("bg.png");
+    background-size: 100% 100%;
+    position:relative;
+}
+
+#scene{
+    width:100vw;
+    height:100vh;
+    overflow:hidden;
+    position:relative;
+  }
+
+
+
+#dialogBox{
+    position:absolute;
+    left:50%;
+    bottom:14px;
+    transform:translateX(-50%) scaleY(0.78);
+    width:70%;
+}
+
+
+#speaker{
+    position:absolute;
+    left:50%;
+    bottom:105px;
+    transform:translateX(-50%);
+    
+    font-family: 'Jersey 20', sans-serif;
+    font-size:20px;
+    letter-spacing:1px;
+
+    color:white;
+}
+
+/* DIALOG TEXT */
+#dialogText{
+    position:absolute;
+    left:50%;
+    bottom:70px;
+    transform:translateX(-50%);
+    width:50%;
+
+    font-family: 'Casual', cursive;
+    font-size:18px;
+    line-height:1.5;
+    text-align:center;
+
+    color:white;
+    transition:opacity 0.3s ease;
+}
+  #character{
+    position:absolute;
+    bottom:120px;
+    left:57%;
+    transform:none;
+    height:70vh;
+    z-index:1;
+
+    transition:opacity 0.3s ease;
+  }
+
+/* OPTIONAL: click feel (biar kayak game) */
+#scene{
+    cursor:pointer;
+  }
+#itemPopup{
+    position:absolute;
+    top:-100px;
+    left:50%;
+    transform:translateX(-50%);
+
+    width:300px; /* WAJIB TES INI */
+
+    opacity:0;
+    transition:0.5s ease;
+
+    z-index:9999;
+}
+
+#itemPopup.show{
+    top:30px;
+    opacity:1;
+}
+</style>
+</head>
+
+<body>
+  <div id="rotate">
+    <h1>📱↩️</h1>
+    <p>Putar HP ke Landscape</p>
+    <p>bandel amat, nyalain lagi!!</p>
+  </div>
+
+<div id="scene">
+    <img src="surat.png" id="itemPopup">
+  
+    <img src="ya.png" id="character">
+
+    <img src="box.png" id="dialogBox">
+
+    <div id="speaker">Gadis Biru</div>
+  <div id="dialogText"></div>
+
+  
+
+</div>
+
+<script>
+
+let current = 0;
+
+const text = document.getElementById("dialogText");
+const character = document.getElementById("character");
+const scene = document.getElementById("scene");
+
+const dialogs = [
+    {
+        text: "oh kamu udah sadar?",
+        expression: "ya.png"
+    },
+    {
+        text: "tadi kucing-kucing itu ngagetin kamu ya?",
+        expression: "ya.png"
+    },
+    {
+        text: "sekarang kita masih di taman.",
+        expression: "ya.png"
+    },
+    {
+     text: "meskipun background nya cuma langit sih..",
+      expression: "malu.png"
+    },
+  {
+    text: "si pani males bikin background soalnya(hehe).",
+    expression: "malu.png"
+  },
+  {
+    text: "omong omong...",
+    expression: "malu.png"
+  },
+  {
+    text: "selamat ulang tahun, tyo.",
+    expression: "ya.png"
+  },
+  {
+    text: "aku.. membuatkan surat.",
+    expression: "ya.png"
+  },
+  {
+    text: "ini.",
+    expression:"malu.png"
+  },
+  {
+    text: "dibaca, ya!",
+    expression: "hehe.png"
+  }
+];
+
+  function showItem(){
+
+    const popup = document.getElementById("itemPopup");
+
+    popup.classList.add("show");
+
+    setTimeout(() => {
+        popup.classList.remove("show");
+    }, 2500);
+  }
+  
+function showDialog(index){
+    text.textContent = dialogs[index].text;
+    character.src = dialogs[index].expression;
+}
+
+showDialog(current);
+
+scene.addEventListener("click", () => {
+
+    if(current < dialogs.length - 1){
+        current++;
+        showDialog(current);
+      if(current === 8){
+    showItem();
+      }
+    }
+    else{
+        document.body.style.opacity = "0";
+        setTimeout(() => {
+            window.location.href = "chapter3.html";
+        }, 800);
+    }
+
+});
+
+</script>
+  <script>
+    function checkOrientation() {
+    const rotate = document.getElementById("rotate");
+
+    if (window.innerWidth > window.innerHeight) {
+        rotate.style.display = "none";
+    } else {
+        rotate.style.display = "flex";
+    }
+}
+
+window.addEventListener("resize", checkOrientation);
+window.addEventListener("orientationchange", checkOrientation);
+window.addEventListener("load", checkOrientation);
+  </script>
+
+</body>
+</html>
